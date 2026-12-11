@@ -388,6 +388,126 @@ export const TOOL_CONTENT: Readonly<Record<string, ToolSeoContent>> = {
       ['Does the EMI include processing fees?', 'No. Add fees and GST separately when you compare offers.'],
     ],
   ),
+  tds: seo(
+    'How to work out the monthly TDS on your salary',
+    'Enter your gross yearly salary, the regime you chose with your employer, your age, old regime deductions, the salary months left and any TDS already deducted.',
+    'The page shows the monthly TDS for the rest of the year, the tax for the whole year and the tax still to be deducted.',
+    'Switch the regime to see how the monthly deduction changes.',
+    [
+      [
+        'How does my employer work out TDS on salary?',
+        'The employer estimates your tax for the whole financial year from your salary and declarations, then deducts it evenly from each month’s salary.',
+      ],
+      [
+        'Why did my TDS go up late in the year?',
+        'A bonus, a raise or missing investment proofs raise the tax for the year. The extra tax is spread over fewer months, so each month’s TDS rises.',
+      ],
+      [
+        'Is TDS my final tax?',
+        'No. TDS is tax paid in advance. Your final tax is settled when you file your return, and any excess is refunded.',
+      ],
+    ],
+  ),
+  'leave-encashment': seo(
+    'How to calculate tax on leave encashment',
+    'Enter the amount received, your average monthly salary, the unused earned leave, the years of service and whether you are a government employee.',
+    'The page shows the tax-free and the taxable part, and the four limits the exemption is based on.',
+    'Change the leave days or the salary to see which limit decides the tax-free amount.',
+    [
+      [
+        'How much leave encashment is tax-free?',
+        'For a non-government employee at retirement or on leaving a job, the smallest of four amounts: the amount received, the cash value of unused leave (at most 30 days a year), 10 months of average salary and Rs 25 lakh.',
+      ],
+      [
+        'Is leave encashment tax-free in the new regime?',
+        'Yes. The Income Tax Department lists this exemption among the benefits allowed in the new regime too.',
+      ],
+      [
+        'Is leave encashed while I am still working taxable?',
+        'Yes. Leave you encash while still in service is fully taxable as salary.',
+      ],
+    ],
+  ),
+  'compound-interest': seo(
+    'How to calculate compound interest',
+    'Enter the amount, the yearly interest rate, the number of years and how often interest is added.',
+    'The page shows the maturity value, the interest earned, the effective yearly yield and a year-by-year table.',
+    'Change how often interest is added to see how much more monthly compounding earns than yearly.',
+    [
+      [
+        'What is the compound interest formula?',
+        'A = P x (1 + r / n)^(n x t): P is the amount, r the yearly rate, n how often interest is added each year and t the years.',
+      ],
+      [
+        'What is the effective yearly yield?',
+        'The yearly rate you really earn once interest on interest is counted. At 7.5% added every quarter it is about 7.71%.',
+      ],
+    ],
+  ),
+  'savings-goal': seo(
+    'How to plan a savings goal',
+    'Enter the target amount, what you have saved already, what you can save each month and the interest rate.',
+    'The page shows how long it takes to reach the goal, how much you put in and the interest earned.',
+    'Raise the monthly saving to see how many months it cuts.',
+    [
+      [
+        'Which interest rate should I use?',
+        'Use the rate of the place where you keep the money, such as a recurring deposit or a savings account. Use 0 to ignore interest.',
+      ],
+      [
+        'How is the time worked out?',
+        'Month by month: the balance earns one month of interest, then the monthly saving is added, until the balance reaches the target.',
+      ],
+    ],
+  ),
+  'loan-eligibility': seo(
+    'How to check your loan eligibility',
+    'Enter your net monthly income, the EMIs you already pay, the FOIR the lender allows, the rate, the tenure and the property value for a home loan.',
+    'The page shows the loan you may get, the largest EMI that fits your income and the RBI loan-to-value limit.',
+    'Try a longer tenure or a co-applicant’s income to see how the amount grows.',
+    [
+      [
+        'What is FOIR?',
+        'The fixed obligation to income ratio: the share of your monthly income that all your EMIs together may take. Many lenders allow 40% to 60%.',
+      ],
+      [
+        'How much of the property value can a home loan cover?',
+        'RBI limits: up to 90% for loans up to Rs 30 lakh, 80% from Rs 30 lakh to Rs 75 lakh and 75% above Rs 75 lakh.',
+      ],
+    ],
+  ),
+  'loan-comparison': seo(
+    'How to compare two loan offers',
+    'Enter the amount, the interest rate, the tenure and the fees for loan A and loan B.',
+    'The page shows the EMI, total interest and total cost of each loan, and which one costs less.',
+    'Compare a lower rate with a higher fee against a higher rate with no fee.',
+    [
+      [
+        'Is the loan with the lower EMI always cheaper?',
+        'No. A longer tenure lowers the EMI but adds interest. Compare the total cost, not only the EMI.',
+      ],
+      [
+        'Should I include the processing fee?',
+        'Yes. Add the processing fee, GST on it and other one-time charges, because they are part of the cost.',
+      ],
+    ],
+  ),
+  'prepayment-impact': seo(
+    'How to see the effect of prepaying a loan',
+    'Enter the loan still owed, the rate, the tenure left, a one-time prepayment and any extra amount you can prepay each year.',
+    'The page compares no prepayment, keeping the EMI to end sooner, and keeping the end date with a lower EMI.',
+    'Add a small yearly prepayment to see how much interest it saves over the loan.',
+    [
+      [
+        'Should I lower the EMI or the tenure after a prepayment?',
+        'Keeping the EMI and shortening the loan saves more interest. Lowering the EMI eases your monthly budget. The table shows both.',
+      ],
+      [
+        'Is there a charge for prepaying a home loan?',
+        'Under RBI rules from 1 January 2026, banks and NBFCs cannot charge for prepaying a floating rate loan taken by an individual for a non-business purpose. Fixed rate and business loans may have a charge.',
+      ],
+    ],
+  ),
   'net-worth': seo(
     'How to track your net worth privately',
     'Add each holding with its quantity, cost and current price, and each loan with the amount you still owe.',

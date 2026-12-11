@@ -13,7 +13,11 @@ generated:
 
 - Calculator engine and tests: copied from `oriz-in/src/tools/finance` (21 calculators with TY 2026-27 rules).
   The credit card rewards calculator was left out: it belongs to the cards app.
-- `oriz-finance` (Astro) had only a SIP calculator live; its catalogue is covered by the engine above.
+- `oriz-finance` (Astro) had only a SIP calculator live. Its 28-slug catalogue mostly maps to the engine above
+  (goal-planner is `inflation-goal`, take-home is `salary-in-hand`, car-loan is `car-loan-emi`). The 7 slugs with no
+  match were built in `lib/finance/ported.ts` (2026-12-11): `compound-interest`, `savings-goal`, `tds`,
+  `leave-encashment`, `loan-eligibility` (catalogue slug `eligibility-foir`), `loan-comparison`,
+  `prepayment-impact`. Its gold loan formula was not ported: it was never in the catalogue and needs a live gold price.
 - `oriz-networth`: types, analysis, CRUD, sample data and tests moved to `lib/networth/`. The AMFI NAV scraper and
   CAS import script were not moved (they need a server or CI job; see "Not done" in the build report).
 - `oriz-portfolio-lab`: projection, Monte Carlo and questionnaire moved to `lib/wealth/`. The optimizer and its fund
@@ -43,3 +47,9 @@ generated:
 - Capital gains: listed equity STCG 20%, LTCG 12.5% above Rs 1.25 lakh after 12 months; other assets 12.5% without
   indexation after 24 months [LIKELY, incometaxindia.gov.in sale-of-shares page via search].
 - Salary in-hand uses PF 12% on the Rs 15,000 wage ceiling and gratuity at 4.81% of basic (common payroll practice).
+- Leave encashment: non-government cap Rs 25,00,000, least of 4 limits, allowed in the new regime too
+  [VERIFIED, wm.incometaxindia.gov.in employees-benefits-allowable page read on 2026-12-11].
+- Housing loan LTV: 90% up to Rs 30 lakh, 80% to Rs 75 lakh, 75% above [VERIFIED, RBI (Housing Finance Companies)
+  Directions, 2025, para 58, read on 2026-12-11].
+- No pre-payment charges on floating rate non-business loans to individuals, for loans sanctioned or renewed from
+  1 Jan 2026 [VERIFIED, RBI (Pre-payment Charges on Loans) Directions, 2025, read on 2026-12-11].

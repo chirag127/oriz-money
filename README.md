@@ -2,10 +2,12 @@
 
 Free India money calculators that run in your browser, at [oriz.in/money](https://oriz.in/money/).
 
-- Tax and salary: income tax for TY 2026-27 (new vs old regime), salary in-hand, HRA, capital gains, gratuity, GST.
+- Tax and salary: income tax for TY 2026-27 (new vs old regime), salary in-hand, HRA, capital gains, TDS on salary,
+  gratuity, leave encashment, GST.
 - Investing: SIP, step-up SIP, lumpsum, SWP, CAGR, XIRR, FIRE, goal planner.
-- Savings schemes: FD, RD, PPF, EPF, NPS, Sukanya Samriddhi, NSC.
-- Loans: home, car and personal loan EMI with part prepayment.
+- Savings schemes: FD, RD, PPF, EPF, NPS, Sukanya Samriddhi, NSC, compound interest, savings goal.
+- Loans: home, car and personal loan EMI with part prepayment, loan eligibility (FOIR and LTV), loan comparison,
+  prepayment impact.
 - Net worth tracker (stored only in your browser), wealth projection with Monte Carlo ranges, risk self-check.
 - Glossary of money terms.
 

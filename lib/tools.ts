@@ -2,6 +2,7 @@
 import { TOOL_CONTENT } from './content';
 import { FINANCE_TOOLS } from './finance/catalog';
 import { EXTRA_RULES } from './finance/extra';
+import { PORTED_RULES } from './finance/ported';
 import { INDIA_FINANCE_RULES, type RateSource } from './finance/rules';
 import type { ToolSeoContent } from './seo';
 
@@ -31,7 +32,8 @@ export const MONEY_GROUPS: readonly MoneyGroup[] = [
   {
     id: 'tax',
     title: 'Tax and salary',
-    description: 'Income tax for TY 2026-27, take-home pay, HRA, capital gains, gratuity and GST.',
+    description:
+      'Income tax for TY 2026-27, take-home pay, TDS, HRA, capital gains, gratuity, leave encashment and GST.',
   },
   {
     id: 'invest',
@@ -41,9 +43,14 @@ export const MONEY_GROUPS: readonly MoneyGroup[] = [
   {
     id: 'savings',
     title: 'Savings schemes',
-    description: 'FD, RD, PPF, EPF, NPS, Sukanya Samriddhi and NSC with current rates.',
+    description:
+      'FD, RD, PPF, EPF, NPS, Sukanya Samriddhi and NSC with current rates, compound interest and savings goals.',
   },
-  { id: 'loans', title: 'Loans', description: 'Home, car and personal loan EMI with part prepayment.' },
+  {
+    id: 'loans',
+    title: 'Loans',
+    description: 'Home, car and personal loan EMI, eligibility, offer comparison and prepayment savings.',
+  },
   {
     id: 'wealth',
     title: 'Net worth and planning',
@@ -191,6 +198,96 @@ const ADDED: MoneyTool[] = [
     [EXTRA_RULES.nsc.source],
   ),
   extra(
+    'tds',
+    'TDS on salary calculator',
+    'TDS on salary',
+    'tax',
+    'calculator',
+    'Monthly TDS your employer deducts from salary for the rest of the year, in the new or old regime.',
+    ['tds on salary', 'monthly tds', 'tax deducted at source', 'salary tds'],
+    [
+      'Tax for the year = income tax on the yearly salary (TY 2026-27 slabs, standard deduction, rebate, cess).',
+      'Monthly TDS = (tax for the year - TDS already deducted) / salary months left.',
+    ],
+    [INDIA_FINANCE_RULES.incomeTax.source],
+  ),
+  extra(
+    'leave-encashment',
+    'Leave encashment tax calculator',
+    'Leave encashment',
+    'tax',
+    'calculator',
+    'Tax-free and taxable part of leave encashment paid when you retire or leave a job.',
+    ['leave encashment', 'earned leave', '10(10AA)', 'leave salary exemption'],
+    [
+      'Government employees: fully tax-free at retirement.',
+      'Others: the smallest of the amount received, unused leave (at most 30 days a year) x average salary, 10 months of average salary and Rs 25,00,000.',
+    ],
+    [PORTED_RULES.leaveEncashment.source],
+  ),
+  extra(
+    'compound-interest',
+    'Compound interest calculator',
+    'Compound interest',
+    'savings',
+    'calculator',
+    'Growth of a one-time deposit with interest added yearly, half-yearly, quarterly, monthly or daily.',
+    ['compound interest', 'compounding', 'interest calculator', 'effective yield'],
+    [
+      'Value = P x (1 + r / n)^(n x t), where n is how often interest is added each year.',
+      'Effective yearly yield = (1 + r / n)^n - 1.',
+    ],
+  ),
+  extra(
+    'savings-goal',
+    'Savings goal calculator',
+    'Savings goal',
+    'savings',
+    'calculator',
+    'How many months it takes to save a target amount from what you have and a fixed monthly saving.',
+    ['savings goal', 'how long to save', 'monthly savings', 'emergency fund'],
+    ['Each month: balance = balance x (1 + yearly rate / 12) + monthly saving, until it reaches the target.'],
+  ),
+  extra(
+    'loan-eligibility',
+    'Loan eligibility calculator (FOIR)',
+    'Loan eligibility',
+    'loans',
+    'calculator',
+    'The largest loan your income supports under a FOIR limit, and the RBI loan-to-value cap for a home loan.',
+    ['loan eligibility', 'foir', 'home loan eligibility', 'ltv', 'how much loan can i get'],
+    [
+      'Largest EMI = net monthly income x FOIR - EMIs you already pay.',
+      'Loan from income = largest EMI x (1 - (1 + r)^-n) / r.',
+      'Home loan: also at most 90%, 80% or 75% of the property value, by loan size (RBI).',
+    ],
+    [PORTED_RULES.housingLtv.source],
+  ),
+  extra(
+    'loan-comparison',
+    'Loan comparison calculator',
+    'Loan comparison',
+    'loans',
+    'calculator',
+    'Compare two loan offers side by side: EMI, total interest, fees and the full cost.',
+    ['compare loans', 'loan comparison', 'home loan offers', 'balance transfer'],
+    ['Total cost of each loan = all interest over the tenure + processing fee and charges.'],
+  ),
+  extra(
+    'prepayment-impact',
+    'Loan prepayment calculator',
+    'Prepayment impact',
+    'loans',
+    'calculator',
+    'Interest saved by a one-time or yearly prepayment, keeping the EMI or keeping the end date.',
+    ['loan prepayment', 'part payment', 'foreclosure', 'reduce emi or tenure'],
+    [
+      'Each month, interest = balance x r and principal = EMI - interest.',
+      'After a prepayment, either keep the EMI and end sooner, or keep the end date and work out a new, lower EMI.',
+    ],
+    [PORTED_RULES.prepayment.source],
+  ),
+  extra(
     'net-worth',
     'Net worth tracker',
     'Net worth',
@@ -239,7 +336,9 @@ const ORDER: readonly string[] = [
   'salary-in-hand',
   'hra',
   'capital-gains',
+  'tds',
   'gratuity',
+  'leave-encashment',
   'gst',
   'sip',
   'step-up-sip',
@@ -256,9 +355,14 @@ const ORDER: readonly string[] = [
   'nps',
   'ssy',
   'nsc',
+  'compound-interest',
+  'savings-goal',
   'home-loan-emi',
   'car-loan-emi',
   'personal-loan-emi',
+  'loan-eligibility',
+  'loan-comparison',
+  'prepayment-impact',
   'net-worth',
   'wealth-projection',
   'risk-profile',

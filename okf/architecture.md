@@ -13,10 +13,12 @@ generated:
 
 - `lib/finance/`: calculator engine. `formulas/` holds the pure math, `calculators.ts` the field configs for the
   21 calculators ported from `oriz-in`, `extra.ts` the new NSC, capital gains, salary in-hand and FIRE calculators,
+  `ported.ts` the 7 calculators from the `oriz-finance` catalogue (compound interest, savings goal, TDS, leave
+  encashment, loan eligibility, loan comparison, prepayment impact) with their rates and sources,
   `registry.ts` one lookup for all of them, `rules.ts` the statutory rates with sources.
 - `lib/networth/`: net worth types, analysis and CRUD (from `oriz-networth`).
 - `lib/wealth/`: projection, Monte Carlo and risk questionnaire (from `oriz-portfolio-lab`).
-- `lib/tools.ts`: the registry of all 28 tools, their sidebar group and kind.
+- `lib/tools.ts`: the registry of all 35 tools, their sidebar group and kind.
 - `lib/content.ts`: hand-written how-to steps and FAQs per tool (also JSON-LD).
 - `lib/explain.ts`: no-AI template sentences built from computed numbers.
 - `lib/glossary.ts`: hand-written glossary.
@@ -26,7 +28,7 @@ generated:
 
 ## Routes
 
-- `app/[slug]/`: every `kind: 'calculator'` tool (24 pages).
+- `app/[slug]/`: every `kind: 'calculator'` tool (31 pages).
 - `app/net-worth/`, `app/wealth-projection/`, `app/risk-profile/`, `app/glossary/`: separate static routes.
 - `app/page.tsx` home, `app/privacy/`, `app/not-found.tsx`, `app/sitemap.ts`.
 
