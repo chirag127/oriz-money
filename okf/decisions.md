@@ -25,6 +25,11 @@ generated:
 - The optional AI follow-up uses `@chirag127/oz-ai` through `@chirag127/ai-settings` `<AiAssist>`. The prompt allows
   only explaining the numbers on the page and forbids advice and new numbers. A disclaimer sits under it.
 - The net worth tracker has no AI at all (personal data, privacy floor).
+- Kit move to oz-ai 3.0.0 (2026-12-11): the two AI features are listed in `lib/ai-features.ts`
+  (`money-explain`, `money-wealth-explain`). Both have the `no-log` floor because calculator inputs are money
+  details. That skips gpt4free, GrexLabs and AI Horde, so the chain starts at Pollinations. `AiExplain` takes the
+  stricter of the user's per-feature choice and the floor through `privacyFor`. The app renders no settings panel;
+  the shared page `oriz.in/settings/` should pass `MONEY_AI_FEATURES` as `features`.
 
 ## JS budget split (2026-12-11)
 

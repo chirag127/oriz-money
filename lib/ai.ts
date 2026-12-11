@@ -9,8 +9,14 @@ export const YMYL_AI_DISCLAIMER =
 let sharedStore: AiSettingsStore | null = null;
 let sharedClient: (AiClient & { dispose(): void }) | null = null;
 
-export function getMoneyAiClient(): AiClient {
+/** The AI settings saved on this device (provider order, keys, privacy per feature). */
+export function getMoneyAiStore(): AiSettingsStore {
   sharedStore ??= createAiSettingsStore();
-  sharedClient ??= createSettingsClient(sharedStore);
+  return sharedStore;
+}
+
+/** One oz-ai client that follows the settings store: the default chain unless the user changed it. */
+export function getMoneyAiClient(): AiClient {
+  sharedClient ??= createSettingsClient(getMoneyAiStore());
   return sharedClient;
 }

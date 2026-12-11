@@ -1,19 +1,19 @@
 'use client';
 
-import { AiAssist } from '@chirag127/ai-settings';
-import type { Privacy } from '@chirag127/oz-ai';
+import { AiAssist, privacyFor, useAiSettings } from '@chirag127/ai-settings';
 import { useId, useMemo, useState } from 'react';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { getMoneyAiClient, YMYL_AI_DISCLAIMER } from '@/lib/ai';
+import { getMoneyAiClient, getMoneyAiStore, YMYL_AI_DISCLAIMER } from '@/lib/ai';
+import { type MoneyAiFeatureId, moneyAiFeature } from '@/lib/ai-features';
 
 export interface AiExplainProps {
   /** Facts and computed numbers the answer may use. */
   readonly context: string;
+  /** Which AI feature this panel is. Its privacy floor (`no-log`) applies; the user may choose stricter. */
+  readonly feature: MoneyAiFeatureId;
   readonly title?: string;
   readonly placeholder?: string;
-  /** `local` for personal data: only on-device AI may answer. */
-  readonly privacy?: Privacy;
 }
 
 /**
@@ -22,12 +22,15 @@ export interface AiExplainProps {
  */
 export default function AiExplain({
   context,
+  feature,
   title = 'Ask a follow-up question',
   placeholder = 'For example: why is the old regime tax higher?',
-  privacy,
 }: AiExplainProps) {
   const id = useId();
+  const store = useMemo(() => getMoneyAiStore(), []);
   const client = useMemo(() => getMoneyAiClient(), []);
+  const settings = useAiSettings(store);
+  const privacy = privacyFor(settings, feature, moneyAiFeature(feature).floor);
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState('');
   const instruction = [
@@ -75,8 +78,10 @@ export default function AiExplain({
           {answer}
         </output>
       )}
-      <p className="text-xs text-muted-foreground">
-        {privacy === 'local' ? 'Private mode: only AI that runs on this device can answer. ' : ''}
+      <p className="text-xs text-muted-foreground" data-testid="ai-privacy">
+        {privacy === 'local'
+          ? 'Private mode: only AI that runs on this device can answer. '
+          : 'Your numbers are money details, so AI services that may keep prompts are skipped. '}
         {YMYL_AI_DISCLAIMER}
       </p>
     </section>

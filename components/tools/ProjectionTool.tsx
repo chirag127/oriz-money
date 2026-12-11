@@ -131,6 +131,7 @@ export function ProjectionTool() {
             </ul>
           </div>
           <AiPanel
+            feature="money-wealth-explain"
             context={[
               'Calculator: Wealth projection (Monte Carlo)',
               `Years: ${last.year}`,

@@ -198,7 +198,9 @@ export function CalculatorTool({ slug, toolName }: { readonly slug: string; read
           )}
         </section>
       </div>
-      {output && !output.error && <AiPanel context={resultContext(toolName, output)} />}
+      {output && !output.error && (
+        <AiPanel feature="money-explain" context={resultContext(toolName, output)} />
+      )}
     </div>
   );
 }
