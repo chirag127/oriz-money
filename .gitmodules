@@ -1,0 +1,6 @@
+[submodule "tools"]
+	path = tools
+	url = https://github.com/chirag127/oriz-money-tools.git
+[submodule "markets"]
+	path = markets
+	url = https://github.com/chirag127/oriz-money-markets.git
