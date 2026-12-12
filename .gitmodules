@@ -4,3 +4,9 @@
 [submodule "markets"]
 	path = markets
 	url = https://github.com/chirag127/oriz-money-markets.git
+[submodule "broker-compare"]
+	path = broker-compare
+	url = https://github.com/chirag127/oriz-broker-compare.git
+[submodule "finance-compare"]
+	path = finance-compare
+	url = https://github.com/chirag127/oriz-finance-compare.git
