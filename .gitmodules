@@ -1,12 +1,12 @@
 [submodule "tools"]
-	path = tools
+	path = subs/oriz-money-tools
 	url = https://github.com/chirag127/oriz-money-tools.git
 [submodule "markets"]
-	path = markets
+	path = subs/oriz-money-markets
 	url = https://github.com/chirag127/oriz-money-markets.git
 [submodule "broker-compare"]
-	path = broker-compare
+	path = subs/oriz-money-broker-compare
 	url = https://github.com/chirag127/oriz-money-broker-compare.git
 [submodule "finance-compare"]
-	path = finance-compare
+	path = subs/oriz-money-finance-compare
 	url = https://github.com/chirag127/oriz-money-finance-compare.git
