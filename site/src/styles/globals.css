@@ -1,0 +1,3 @@
+@import "@chirag127/oriz-design/globals.css";
+@source "../../node_modules/@chirag127/oriz-shell/src/astro";
+@source "../../node_modules/@chirag127/oriz-shell/dist";

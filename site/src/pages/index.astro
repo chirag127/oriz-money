@@ -1,0 +1,40 @@
+---
+import '../styles/globals.css';
+import BaseLayout from '@chirag127/oriz-shell/BaseLayout.astro';
+import Footer from '@chirag127/oriz-shell/Footer.astro';
+import Header from '@chirag127/oriz-shell/Header.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const nav = [
+  { href: base, label: 'Money' },
+  { href: `${base}tools/`, label: 'Calculators' },
+  { href: `${base}markets/`, label: 'Markets' },
+  { href: `${base}broker-compare/`, label: 'Broker compare' },
+  { href: `${base}finance-compare/`, label: 'Finance compare' },
+];
+const cards = nav.slice(1).map((n) => n);
+---
+
+<BaseLayout
+  title="Oriz Money: free India money calculators"
+  description="Free India money calculators for tax, salary, SIP, loans and savings schemes. Nothing you type is uploaded."
+  siteName="Oriz Money"
+  siteUrl="https://oriz.in"
+>
+  <Header slot="header" name="Oriz Money" homeHref={base} badge="OM" nav={nav} navLabel="Money" allLabel="Money home" />
+  <article class="mx-auto max-w-3xl">
+    <h1 class="text-3xl font-bold">Oriz Money</h1>
+    <p class="mt-3">
+      Free India money calculators and comparisons. Everything runs in your browser. Nothing you type is uploaded.
+      Results are educational estimates, not tax or investment advice.
+    </p>
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+      {cards.map((c) => (
+        <li>
+          <a class="block rounded-lg border p-4 font-semibold hover:bg-muted" href={c.href}>{c.label}</a>
+        </li>
+      ))}
+    </ul>
+  </article>
+  <Footer slot="footer" name="Oriz Money" blurb="Free India money calculators that run in your browser." links={nav} sectionTitle="Money" />
+</BaseLayout>
