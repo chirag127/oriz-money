@@ -10,3 +10,6 @@
 [submodule "finance-compare"]
 	path = subs/oriz-money-finance-compare
 	url = https://github.com/chirag127/oriz-money-finance-compare.git
+[submodule "subs/oriz-money-cards"]
+	path = subs/oriz-money-cards
+	url = https://github.com/chirag127/oriz-money-cards.git
