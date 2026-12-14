@@ -1,0 +1,36 @@
+{
+  "$schema": "https://oriz.in/oriz.schema.json",
+  "name": "Money",
+  "path": "/money/",
+  "category": "money",
+  "description": "The money category of ORIZ. Calculators live in tools, market pages live in markets.",
+  "status": "live",
+  "icon": "folder",
+  "items": [
+    {
+      "name": "broker compare",
+      "path": "/money/broker-compare/",
+      "status": "live"
+    },
+    {
+      "name": "cards",
+      "path": "/money/cards/",
+      "status": "live"
+    },
+    {
+      "name": "finance compare",
+      "path": "/money/finance-compare/",
+      "status": "live"
+    },
+    {
+      "name": "markets",
+      "path": "/money/markets/",
+      "status": "live"
+    },
+    {
+      "name": "tools",
+      "path": "/money/tools/",
+      "status": "live"
+    }
+  ]
+}
